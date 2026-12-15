@@ -117,7 +117,10 @@ function parseObject(node) {
     else i = ke + 1;
     let kid = node.kids[k];
     if (kid === undefined) {
-      kid = { name: node.prefix + k, prefix: node.prefix + k + '.', idx: -1, kids: Object.create(null) };
+      // Build the dotted name once; prefix reuses it instead of
+      // concatenating node.prefix + k a second time per new path.
+      const name = node.prefix + k;
+      kid = { name, prefix: name + '.', idx: -1, kids: Object.create(null) };
       node.kids[k] = kid;
     }
     if (text.charCodeAt(i) <= 32) skipWs();

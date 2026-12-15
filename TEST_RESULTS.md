@@ -86,3 +86,21 @@ not as a precise comparison. The kit practice example is included.
 
 Sum of medians is 4.3% lower for entry 2 despite startup dominating
 every run; the core-time table above is the meaningful comparison.
+
+## Fix round (check failures: repo_readme, thinking_revised)
+
+- README title and the rank/reward badge URLs now name this repo,
+  `fastest-nested-json-flattener-to-dotted-edb791ce-r2`, instead of the
+  entry-1 repo name.
+- `main.mjs`: when a key path is first seen, the dotted name is built
+  once and `prefix` reuses it (`const name = node.prefix + k`), instead
+  of concatenating `node.prefix + k` twice per new path. No output
+  change intended.
+- Re-ran the kit grader after the edit:
+  `grade-local --driver process --worktree` reports 5/5 tests,
+  100/100 points, L1 regrade reproduced byte for byte.
+- Byte-compared output before vs after the `main.mjs` edit on 7
+  hand-made inputs (empty array, empty object, dotted-key merge with
+  `__proto__`/null/array-of-objects, nested vs dotted merge with `-0`
+  and escaped newline/quote/comma, 500-row nested workload, spaced
+  array text with `1e+21`, 200-row sparse workload): 7/7 identical.
